@@ -357,6 +357,7 @@ orgs:
           - ederign
           - tpouyer
           - rh-hemartin
+          - astefanutti
         repos:
           agents: write
           experiments: write
@@ -467,6 +468,7 @@ orgs:
           - ederign
           - tpouyer
           - rh-hemartin
+          - astefanutti
         repos:
           .fullsend: write
           agent-eval-harness: write
