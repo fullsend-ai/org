@@ -27,6 +27,7 @@ orgs:
 
     members:
       - Aliciapet11
+      - amastbau
       - andrewevansrh
       - arewm
       - AshwinUgale
@@ -332,6 +333,7 @@ orgs:
           - ciaramulligan
           - ianw
           - astefanutti
+          - amastbau
         repos:
           agents: triage
           experiments: triage
