@@ -377,6 +377,7 @@ orgs:
           - ascerra
           - ralphbean
           - jwm4
+          - jctanner
         repos:
           .fullsend: maintain
           adoption-analytics: maintain
