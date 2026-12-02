@@ -14,17 +14,22 @@ ROLES = {
     "triage-request": (
         "triage request",
         "🔎",
-        "Review the request, then add the requester to the triagers team in peribolos.yaml.",
+        "One maintainer approves on the request, then comments /fs-code.",
     ),
     "write-request": (
         "write request",
         "✍️",
-        "Two maintainers must approve on the request before opening a peribolos.yaml PR.",
+        "Needs two maintainer approvals, no standing objection, and 48 hours open before /fs-code.",
     ),
     "maintainer-request": (
-        "maintainer nomination",
+        "maintainer request",
         "🛠️",
-        "Maintainer consensus is required before adding the requester to maintainers in peribolos.yaml.",
+        "Needs three maintainer approvals, no standing objection, and 48 hours open before /fs-code.",
+    ),
+    "admin-request": (
+        "admin request",
+        "🔑",
+        "Needs three maintainer approvals, no standing objection, and 48 hours open before /fs-code.",
     ),
 }
 

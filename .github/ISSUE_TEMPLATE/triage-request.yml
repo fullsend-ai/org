@@ -1,5 +1,5 @@
 name: Triage role request
-description: Request triage access in the fullsend-ai org
+description: Request the Triage role in the fullsend-ai org
 title: "Triage request: [your GitHub username]"
 labels: [triage-request]
 body:
@@ -8,13 +8,14 @@ body:
       value: |
         ## Triage Role Request
 
-        Use this form to request triage access. See
-        [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md)
-        for the full role definition, criteria, and approval requirements.
+        Use this form to request the Triage role for yourself. See
+        [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#triage)
+        for the full role definition and criteria.
 
-        Maintainers: to approve this request, add the requester's GitHub
-        username to the `fullsend-triagers` team in `peribolos.yaml` and
-        merge the resulting PR.
+        Maintainers: approve by commenting on this issue, with your
+        reasons. The request needs one maintainer approval. Then comment
+        `/fs-code`. See
+        [Requesting a role](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#requesting-a-role).
 
         **Write in your own words.** Do not have an AI generate this request.
 
@@ -35,9 +36,9 @@ body:
   - type: textarea
     id: motivation
     attributes:
-      label: Why do you need triage access?
+      label: Why do you want the Triage role?
       description: >
-        Explain what you plan to do with triage capabilities
+        Explain what you plan to do with the Triage role
         (e.g., labeling issues, using observation agents, reviewing PRs).
       placeholder: "I want to help triage incoming issues and..."
     validations:
@@ -50,5 +51,5 @@ body:
       options:
         - label: I wrote this request myself (not AI-generated)
           required: true
-        - label: I have read [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md) and meet the criteria for triage access
+        - label: I have read [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md) and meet the criteria for the Triage role
           required: true
