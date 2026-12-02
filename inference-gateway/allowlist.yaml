@@ -29,3 +29,4 @@ repos:
   - { name: fullsend-ai/metrics-executor, id: "1465444096", owner_id: "271249281" }
   - { name: fullsend-ai/devlake-telemetry-sidecar, id: "1465444179", owner_id: "271249281" }
   - { name: fullsend-ai/orgpulse, id: "1465444260", owner_id: "271249281" }
+  - { name: fullsend-ai/jira-gateway, id: "1481055461", owner_id: "271249281" }

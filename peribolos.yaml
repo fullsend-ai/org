@@ -297,6 +297,7 @@ orgs:
           features: admin
           fullsend: admin
           github-emulator: admin
+          jira-gateway: admin
           konflux-devlake-mcp: admin
           metrics: admin
           metrics-executor: admin
@@ -404,6 +405,7 @@ orgs:
           features: maintain
           fullsend: maintain
           github-emulator: maintain
+          jira-gateway: maintain
           konflux-devlake-mcp: maintain
           metrics: maintain
           metrics-executor: maintain
@@ -448,6 +450,7 @@ orgs:
           epic-creator: triage
           epic-creator-eval: triage
           github-emulator: triage
+          jira-gateway: triage
           metrics-executor: triage
           orgpulse: triage
           react-shopping-cart: triage
@@ -486,6 +489,7 @@ orgs:
           epic-creator: write
           epic-creator-eval: write
           github-emulator: write
+          jira-gateway: write
           metrics-executor: write
           orgpulse: write
           react-shopping-cart: write
