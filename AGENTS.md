@@ -132,6 +132,9 @@ in LADDER.md is the authority.
 - Stepping down passes only when the person to remove is the issue
   author, or has confirmed the request in their own comment on the
   issue.
+- Stepping down also passes only for a role the person holds: they must
+  be on that role's list in `peribolos.yaml` on the default branch. If
+  they are not, make no change, and add them to no list.
 - A person who steps down keeps the role below the one they give up
   (Maintainer, then Write, then Triage). If they are not on that role's
   lists in the table above, add them in the same pull request, unless
