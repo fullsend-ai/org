@@ -137,6 +137,10 @@ in LADDER.md is the authority.
   lists in the table above, add them in the same pull request, unless
   they ask to give that role up too. This is the only case where a
   removal adds anyone to a role list.
+- Admin is not part of that order. Giving up Admin removes the person
+  from the Admin list and, by itself, changes no other role list and
+  adds them to none. Other roles named in the same issue follow the
+  rules above.
 - Count approvals as in the check above: only comments by maintainers
   listed on the default branch, each maintainer once. The maintainer
   who opened the issue may count. The person to remove never counts.
