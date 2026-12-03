@@ -100,6 +100,9 @@ How to check:
   in the org-level `members` list (and not in the org-level `admins`
   list), add them to `members` too, because a team member must be an
   org member.
+- The `/fs-code` comment must not come from the requester. If the
+  comment you were dispatched on was written by the issue author, the
+  check fails.
 - The `/fs-code` comment must come within 30 days of the day the
   request was opened. If the comment you were dispatched on came later
   than that, the request has expired and fails the check.
