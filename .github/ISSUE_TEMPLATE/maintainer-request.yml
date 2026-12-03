@@ -36,7 +36,7 @@ body:
   - type: textarea
     id: reviews
     attributes:
-      label: Reviews since you became a Writer
+      label: Reviews since you became a writer
       description: >
         Link at least 12 substantive reviews you have given since then,
         across at least 3 subsystems, with at least 2 in each of those
