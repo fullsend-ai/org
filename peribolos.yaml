@@ -367,6 +367,7 @@ orgs:
           - tpouyer
           - rh-hemartin
           - astefanutti
+          - fege
         repos:
           agents: write
           experiments: write
@@ -482,6 +483,7 @@ orgs:
           - tpouyer
           - rh-hemartin
           - astefanutti
+          - fege
         repos:
           .fullsend: write
           agent-eval-harness: write
