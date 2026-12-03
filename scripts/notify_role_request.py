@@ -19,7 +19,8 @@ ROLES = {
     "write-request": (
         "write request",
         "✍️",
-        "Needs two maintainer approvals, no standing objection, and 48 hours open before /fs-code.",
+        "Needs two maintainer approvals (a majority of maintainers if an objection stands) "
+        "and 48 hours open before /fs-code.",
     ),
     "maintainer-request": (
         "maintainer request",

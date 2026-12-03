@@ -13,9 +13,10 @@ body:
         for the full role definition and criteria.
 
         Maintainers: approve or object by commenting on this issue, with
-        your reasons. The request needs two maintainer approvals, no
-        standing objection, and at least 48 hours open. Then comment
-        `/fs-code`. See
+        your reasons. The request needs two maintainer approvals and at
+        least 48 hours open. If an objection stands, it needs approvals
+        from more than half of the maintainers instead of two. Then
+        comment `/fs-code`. See
         [Requesting a role](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#requesting-a-role).
 
         **Write in your own words.** Do not have an AI generate this request.
