@@ -1,5 +1,5 @@
 name: Write role request
-description: Request write access in the fullsend-ai org
+description: Request the Write role in the fullsend-ai org
 title: "Write request: [your GitHub username]"
 labels: [write-request]
 body:
@@ -8,13 +8,16 @@ body:
       value: |
         ## Write Role Request
 
-        Use this form to request write access. See
-        [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md)
-        for the full role definition, criteria, and approval requirements.
+        Use this form to request the Write role for yourself. See
+        [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#write)
+        for the full role definition and criteria.
 
-        Maintainers: to approve this request, add the requester's GitHub
-        username to the `fullsend-writers` team in `peribolos.yaml` and
-        merge the resulting PR. Two maintainers must approve.
+        Maintainers: approve or object by commenting on this issue, with
+        your reasons. The request needs two maintainer approvals and at
+        least 48 hours open. If an objection stands, it needs approvals
+        from more than half of the maintainers instead of two. Then
+        comment `/fs-code`. See
+        [Requesting a role](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#requesting-a-role).
 
         **Write in your own words.** Do not have an AI generate this request.
 
@@ -23,12 +26,31 @@ body:
     attributes:
       label: Contribution history
       description: >
-        Link to merged PRs across different areas of the codebase, or
-        evidence of deep expertise in a specific subsystem. Show
-        sustained contributions demonstrating understanding of project
-        conventions.
+        Say which path you are using and name the subsystems your
+        contributions belong to. Breadth: at least 12 contributions
+        across at least 3 subsystems, with at least 2 in each of those
+        three. Depth: deep expertise in one subsystem, plus at least 4
+        contributions outside it that cover at least 2 other
+        subsystems, with at least 2 in each. Link each contribution and
+        say what you did.
       placeholder: |
+        Path: Breadth
+
+        Jira polling:
         - https://github.com/fullsend-ai/fullsend/pull/NNN
+        - https://github.com/fullsend-ai/fullsend/pull/NNN
+    validations:
+      required: true
+
+  - type: textarea
+    id: reviews
+    attributes:
+      label: Substantive reviews
+      description: >
+        Link at least 4 substantive reviews of changes you did not
+        drive. They may also appear in the list above. Say what you
+        checked in each one.
+      placeholder: |
         - https://github.com/fullsend-ai/fullsend/pull/NNN
     validations:
       required: true
@@ -36,10 +58,11 @@ body:
   - type: textarea
     id: motivation
     attributes:
-      label: Why do you need write access?
+      label: Why do you want the Write role?
       description: >
-        Explain what you plan to do with write capabilities
-        (e.g., using mutation agents, pushing to non-protected branches).
+        Explain what you plan to do with the Write role
+        (e.g., approving and merging pull requests, using mutation
+        agents).
       placeholder: "I want to help by..."
     validations:
       required: true
@@ -51,5 +74,5 @@ body:
       options:
         - label: I wrote this request myself (not AI-generated)
           required: true
-        - label: I have read [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md) and meet the criteria for write access
+        - label: I have read [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md) and meet the criteria for the Write role
           required: true

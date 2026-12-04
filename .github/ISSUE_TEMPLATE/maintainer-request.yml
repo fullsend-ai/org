@@ -1,35 +1,74 @@
-name: Maintainer nomination
-description: Request maintainer access in the fullsend-ai org
-title: "Maintainer nomination: [your GitHub username]"
+name: Maintainer role request
+description: Request the Maintainer role in the fullsend-ai org
+title: "Maintainer request: [your GitHub username]"
 labels: [maintainer-request]
 body:
   - type: markdown
     attributes:
       value: |
-        ## Maintainer Nomination
+        ## Maintainer Role Request
 
-        Use this form to request the Maintainer role. See
+        Use this form to request the Maintainer role for yourself. See
+        [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#maintainer)
+        for the criteria, and
         [MAINTAINERS.md](https://github.com/fullsend-ai/fullsend/blob/main/MAINTAINERS.md)
-        for the full role definition, eligibility criteria, and time
-        commitment.
+        for what maintainers do and the time commitment.
 
-        Maintainers: to approve this nomination, reach consensus among
-        the existing maintainer team, then add the requester's GitHub
-        username to the `maintainers` team in `peribolos.yaml` and merge the
-        resulting PR.
+        Maintainers: approve or object by commenting on this issue, with
+        your reasons. The request needs three maintainer approvals, no
+        standing objection, and at least 48 hours open. Then comment
+        `/fs-code`. See
+        [Requesting a role](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#requesting-a-role).
 
         **Write in your own words.** Do not have an AI generate this request.
 
-  - type: textarea
-    id: contributions
+  - type: input
+    id: writer_since
     attributes:
-      label: Contribution history
+      label: Write role held since
       description: >
-        Link to merged PRs you have authored or substantive reviews you
-        have provided that demonstrate your familiarity with the project.
+        The date you were granted the Write role. You need at least 2
+        months.
+      placeholder: "2026-09-15"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reviews
+    attributes:
+      label: Reviews since you became a writer
+      description: >
+        Link at least 12 substantive reviews you have given since then,
+        across at least 3 subsystems, with at least 2 in each of those
+        three. Name the subsystems, and include changes outside the
+        area you know best.
       placeholder: |
+        Telemetry:
         - https://github.com/fullsend-ai/fullsend/pull/NNN
         - https://github.com/fullsend-ai/fullsend/pull/NNN
+    validations:
+      required: true
+
+  - type: textarea
+    id: direction
+    attributes:
+      label: Part in the project's direction
+      description: >
+        Link at least 1 architecture decision or design discussion you
+        took a substantive part in (as an ADR author, as an ADR
+        reviewer, or in a problem document or design thread), and say
+        what your part was.
+    validations:
+      required: true
+
+  - type: textarea
+    id: helping
+    attributes:
+      label: Helping others contribute
+      description: >
+        Give examples of helping other contributors land their work,
+        such as reviewing newcomers' pull requests, answering
+        questions, or unblocking stuck reviews.
     validations:
       required: true
 
@@ -38,9 +77,9 @@ body:
     attributes:
       label: Why do you want to be a maintainer?
       description: >
-        Explain what you plan to do as a maintainer (e.g., reviewing
-        PRs, triaging issues, shaping project direction) and how you
-        will stay active.
+        Explain what you plan to do as a maintainer (e.g., deciding
+        role requests, reviewing cross-cutting changes, shaping project
+        direction) and how you will stay active.
       placeholder: "I want to help by..."
     validations:
       required: true
@@ -52,5 +91,5 @@ body:
       options:
         - label: I wrote this request myself (not AI-generated)
           required: true
-        - label: I have read [MAINTAINERS.md](https://github.com/fullsend-ai/fullsend/blob/main/MAINTAINERS.md) and meet the criteria for the Maintainer role
+        - label: I have read [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md) and [MAINTAINERS.md](https://github.com/fullsend-ai/fullsend/blob/main/MAINTAINERS.md) and meet the criteria for the Maintainer role
           required: true

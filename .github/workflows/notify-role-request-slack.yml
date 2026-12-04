@@ -25,7 +25,8 @@ jobs:
       (github.event.action != 'labeled' ||
       github.event.label.name == 'triage-request' ||
       github.event.label.name == 'write-request' ||
-      github.event.label.name == 'maintainer-request')
+      github.event.label.name == 'maintainer-request' ||
+      github.event.label.name == 'admin-request')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
