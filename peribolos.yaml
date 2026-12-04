@@ -82,6 +82,10 @@ orgs:
           Roming22: write
           deboer-tim: triage
           jflowers: write
+      architecture-context-agent:
+        collaborators:
+          jctanner: admin
+          waynesun09: admin
       assess-rfe:
         collaborators:
           astefanutti: admin
@@ -259,6 +263,10 @@ orgs:
           astefanutti: maintain
           ederign: admin
           jctanner: admin
+      strat-creator-evals:
+        collaborators:
+          jctanner: admin
+          waynesun09: admin
       test-creator:
         collaborators:
           ederign: admin
@@ -283,6 +291,7 @@ orgs:
           adoption-analytics: admin
           agent-eval-harness: admin
           agents: admin
+          architecture-context-agent: admin
           assess-rfe: admin
           assess-strat: admin
           autonomy-analysis: admin
@@ -310,6 +319,7 @@ orgs:
           rfe-creator: admin
           scribe: admin
           strat-creator: admin
+          strat-creator-evals: admin
           test-creator: admin
       fullsend-triagers:
         description: People with rights to /fs-triage on the fullsend repo group
@@ -392,6 +402,7 @@ orgs:
           adoption-analytics: maintain
           agent-eval-harness: maintain
           agents: maintain
+          architecture-context-agent: maintain
           assess-rfe: maintain
           assess-strat: maintain
           autonomy-analysis: maintain
@@ -419,6 +430,7 @@ orgs:
           rfe-creator: maintain
           scribe: maintain
           strat-creator: maintain
+          strat-creator-evals: maintain
           test-creator: maintain
       triagers:
         description: People with rights to /fs-triage
@@ -447,6 +459,7 @@ orgs:
           - tgeagle081
         repos:
           agent-eval-harness: triage
+          architecture-context-agent: triage
           assess-rfe: triage
           assess-strat: triage
           devlake: triage
@@ -460,6 +473,7 @@ orgs:
           react-shopping-cart: triage
           rfe-creator: triage
           strat-creator: triage
+          strat-creator-evals: triage
           test-creator: triage
       writers:
         description: People with access to /fs-code
@@ -487,6 +501,7 @@ orgs:
         repos:
           .fullsend: write
           agent-eval-harness: write
+          architecture-context-agent: write
           assess-rfe: write
           assess-strat: write
           devlake: write
@@ -500,4 +515,5 @@ orgs:
           react-shopping-cart: write
           rfe-creator: write
           strat-creator: write
+          strat-creator-evals: write
           test-creator: write

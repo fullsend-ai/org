@@ -30,3 +30,5 @@ repos:
   - { name: fullsend-ai/devlake-telemetry-sidecar, id: "1465444179", owner_id: "271249281" }
   - { name: fullsend-ai/orgpulse, id: "1465444260", owner_id: "271249281" }
   - { name: fullsend-ai/jira-gateway, id: "1481055461", owner_id: "271249281" }
+  - { name: fullsend-ai/architecture-context-agent, id: "1483548212", owner_id: "271249281" }
+  - { name: fullsend-ai/strat-creator-evals, id: "1483548321", owner_id: "271249281" }
