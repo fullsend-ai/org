@@ -242,6 +242,9 @@ orgs:
           psturc: admin
           rnapoles-rh: maintain
           rsoaresd: admin
+      pi-vulnerability-management-workbench:
+        collaborators:
+          durandom: maintain
       react-shopping-cart:
         collaborators:
           shairevivo: admin
@@ -315,6 +318,7 @@ orgs:
           metrics-executor: admin
           org: admin
           orgpulse: admin
+          pi-vulnerability-management-workbench: admin
           react-shopping-cart: admin
           rfe-creator: admin
           scribe: admin
@@ -426,6 +430,7 @@ orgs:
           metrics-executor: maintain
           org: maintain
           orgpulse: maintain
+          pi-vulnerability-management-workbench: maintain
           react-shopping-cart: maintain
           rfe-creator: maintain
           scribe: maintain
@@ -470,6 +475,7 @@ orgs:
           jira-gateway: triage
           metrics-executor: triage
           orgpulse: triage
+          pi-vulnerability-management-workbench: triage
           react-shopping-cart: triage
           rfe-creator: triage
           strat-creator: triage
@@ -512,6 +518,7 @@ orgs:
           jira-gateway: write
           metrics-executor: write
           orgpulse: write
+          pi-vulnerability-management-workbench: write
           react-shopping-cart: write
           rfe-creator: write
           strat-creator: write
