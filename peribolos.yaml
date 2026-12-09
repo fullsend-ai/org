@@ -57,6 +57,7 @@ orgs:
       - MichaelYochpaz
       - mrizzi
       - msu8
+      - nellyc
       - psturc
       - ravelley
       - rh-hemartin
@@ -358,6 +359,7 @@ orgs:
           - astefanutti
           - amastbau
           - MichaelYochpaz
+          - nellyc
         repos:
           agents: triage
           experiments: triage
