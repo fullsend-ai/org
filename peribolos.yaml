@@ -407,6 +407,7 @@ orgs:
           - jflowers
           - jctanner
           - Benkapner
+          - csoceanu
         repos:
           .fullsend: maintain
           adoption-analytics: maintain
