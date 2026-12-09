@@ -406,6 +406,7 @@ orgs:
           - jwm4
           - jflowers
           - jctanner
+          - csoceanu
         repos:
           .fullsend: maintain
           adoption-analytics: maintain
