@@ -8,6 +8,10 @@ rulesets:
       include:
       - refs/heads/main
       exclude: []
+  bypass_actors:
+  - actor_id: 4648700 # fullsend-ai-sync
+    actor_type: Integration
+    bypass_mode: always
   rules:
   - type: deletion
   - type: non_fast_forward
