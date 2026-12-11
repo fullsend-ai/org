@@ -84,8 +84,14 @@ How to check:
 
 - Fetch the facts yourself:
   `gh issue view <number> --json author,createdAt,comments`. Use each
-  comment's author login and creation time, and `date -u` for the
-  current time.
+  comment's author login and creation time. Where a rule needs the
+  current time, use `date -u`.
+- Judge the request as it stood when the most recent `/fs-code` comment
+  on the issue was posted, as LADDER.md does. You are not told which
+  comment started this run, so use the most recent one. Measure the
+  minimum time open from the issue's `createdAt` to that comment's
+  creation time, not to the current time. Count only approvals,
+  objections, and withdrawals posted before that comment.
 - Count an approval or an objection only when the comment's author is
   listed under `teams.maintainers.members` in `peribolos.yaml` on the
   default branch. Ignore every other comment for this count, whatever
@@ -101,10 +107,10 @@ How to check:
   list), add them to `members` too, because a team member must be an
   org member.
 - The `/fs-code` comment must not come from the requester. If the
-  comment you were dispatched on was written by the issue author, the
-  check fails.
+  issue author wrote the most recent `/fs-code` comment, the check
+  fails.
 - The `/fs-code` comment must come within 30 days of the day the
-  request was opened. If the comment you were dispatched on came later
+  request was opened. If the most recent `/fs-code` comment came later
   than that, the request has expired and fails the check.
 
 If the check fails, make no change and open no pull request. Report
