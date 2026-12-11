@@ -1,0 +1,70 @@
+name: Admin role request
+description: Request the Admin role in the fullsend-ai org
+title: "Admin request: [your GitHub username]"
+labels: [admin-request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Admin Role Request
+
+        Use this form to request the Admin role for yourself. See
+        [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#admin)
+        for the full role definition and criteria. You must hold the
+        Write role or the Maintainer role.
+
+        Maintainers: approve or object by commenting on this issue, with
+        your reasons. The request needs three maintainer approvals, no
+        standing objection, and at least 48 hours open. Then comment
+        `/fs-code`. See
+        [Requesting a role](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#requesting-a-role).
+
+        **Write in your own words.** Do not have an AI generate this request.
+
+  - type: textarea
+    id: purpose
+    attributes:
+      label: Administrative tasks you intend to take on
+      description: >
+        Say which administrative tasks you plan to do with admin
+        rights, and why they need doing.
+      placeholder: "I plan to..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: capability
+    attributes:
+      label: Administrative work so far
+      description: >
+        Link at least 3 merged changes that show administrative work
+        you did without admin rights. Examples: changes to the
+        configuration in this repository, CI and workflow changes,
+        onboarding a repository, and writing or following operational
+        runbooks. Say what each one involved.
+      placeholder: |
+        - https://github.com/fullsend-ai/org/pull/NNN
+    validations:
+      required: true
+
+  - type: textarea
+    id: reliability
+    attributes:
+      label: Reliability and care with access
+      description: >
+        Give examples of operational tasks you followed through, and of
+        how you handle secrets, tokens, and permissions.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I wrote this request myself (not AI-generated)
+          required: true
+        - label: I hold the Write role or the Maintainer role
+          required: true
+        - label: I have read [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md) and meet the criteria for the Admin role
+          required: true
