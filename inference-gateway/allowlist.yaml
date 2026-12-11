@@ -34,3 +34,4 @@ repos:
   - { name: fullsend-ai/strat-creator-evals, id: "1483548321", owner_id: "271249281" }
   - { name: fullsend-ai/pi-vulnerability-management-workbench, id: "1482299719", owner_id: "271249281" }
   - { name: fullsend-ai/mlflow-assessments, id: "1363131718", owner_id: "271249281" }
+  - { name: fullsend-ai/scribe, id: "1347584259", owner_id: "271249281" }

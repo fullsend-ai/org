@@ -43,6 +43,7 @@ orgs:
       - fege
       - gklein
       - guyoron1
+      - gwenneg
       - heyjerrybecker
       - ianw
       - jctanner
@@ -360,6 +361,7 @@ orgs:
           - amastbau
           - MichaelYochpaz
           - nellyc
+          - gwenneg
         repos:
           agents: triage
           experiments: triage
