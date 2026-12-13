@@ -29,9 +29,11 @@ llm:
       fillInterval: 60s
       key: '((default(jwt.repository, "") + "@" + default(jwt.repository_id, "") + "@" + default(jwt.repository_owner_id, "")) in __ALLOW__) ? "fleet" : "other"'
   models:
-  - name: gpt-6.1-sol
+  # "*-sol" limits callers to the Sol price tier. With no params.model, the request's model id is
+  # sent to OpenAI unchanged: the version is chosen in fullsend-ai/.fullsend repos.yaml.
+  - name: "*-sol"
     provider: openAI
-    params: { model: gpt-6.1-sol, apiKey: { file: /etc/agw-upstream/key } }
+    params: { apiKey: { file: /etc/agw-upstream/key } }
     requestHeaders: { remove: [x-api-key] }
     authorization:
       rules:

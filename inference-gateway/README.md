@@ -1,8 +1,10 @@
 # Fleet inference gateway
 
 One [agentgateway](https://github.com/agentgateway/agentgateway) on Cloud Run holds the fleet's
-OpenAI key. Allowlisted repositories call `gpt-6.1-sol` with their GitHub Actions OIDC token, so no
-repository needs an OpenAI key secret (fullsend ADR 0137). fullsend's
+OpenAI key. Allowlisted repositories call Sol-tier OpenAI models (`*-sol`, Responses API) with their
+GitHub Actions OIDC token, so no repository needs an OpenAI key secret (fullsend ADR 0137). The
+version the fleet uses is set in [`fullsend-ai/.fullsend`](https://github.com/fullsend-ai/.fullsend)
+`repos.yaml`. fullsend's
 [operator guide](https://github.com/fullsend-ai/fullsend/blob/main/docs/guides/infrastructure/inference-gateway-operator.md)
 explains each config block.
 
@@ -14,6 +16,7 @@ explains each config block.
 | Deploy a merged change | Maintainer with the deployer roles | [Apply a change](#apply-a-change) |
 | Undo a bad deploy | Maintainer | [Roll back](#roll-back) |
 | Check health, or decide whether to scale | Maintainer | [Health and capacity](#health-and-capacity) |
+| Move agents to another Sol release | `.fullsend` maintainer | [Change the model version](#change-the-model-version) |
 | Move to a new agentgateway release | Maintainer | [Upgrade agentgateway](#upgrade-agentgateway) |
 | Replace the OpenAI key | Project owner | [Rotate the OpenAI key](#rotate-the-openai-key) |
 
@@ -84,7 +87,7 @@ fullsend github setup <owner/repo> \
   --inference-gateway-model gpt-6.1-sol=openai-responses
 ```
 
-Then set the agents that should use the gateway to `gateway/gpt-6.1-sol` in that repository's
+Then set the agents that should use the gateway to `gateway/<model>` in that repository's
 `.fullsend/config.yaml` (the `agents:` part of the snippet above), and check the result with
 `fullsend inference gateway status`.
 
@@ -99,7 +102,7 @@ gh workflow run sync-scaffold.yml -R fullsend-ai/.fullsend -f dry_run=false -f r
 **7. Check it works.** Trigger a review (for example `/fs-review` on a pull request), then look for
 the repository in the gateway's access log. This needs `roles/logging.viewer` on
 `it-gcp-konflux-prod-fullsend`. Without it, ask a maintainer, or check that the review job's
-log lists `gateway/gpt-6.1-sol` for the subagents.
+log lists the `gateway/` model for the subagents.
 
 ```console
 $ gcloud logging read 'resource.labels.service_name="fullsend-inference-gateway" AND textPayload:"jwt.sub=repo:fullsend-ai/experiments"' \
@@ -253,11 +256,24 @@ tier, which is per billing account and assumed to be used by other projects.
 OpenAI tokens are the real cost, about 232k input tokens per review run. Track them on the OpenAI
 project's usage page.
 
+## Change the model version
+
+The gateway forwards any `*-sol` model id to OpenAI unchanged, so another Sol release needs no
+gateway pull request or deploy. In `fullsend-ai/.fullsend` `repos.yaml`:
+
+1. Change the model id under the `inference.gateway.models` key and in each `gateway/<model>`
+   reference.
+2. Try one repository first: change only its entry,
+   [sync it and check it works](#enroll-a-repository) (steps 6 and 7), then move the rest.
+
+The gateway refuses a model outside the Sol tier. Serving one needs a change to `config.tmpl.yaml`
+(then `render.py`), a pull request, and a deploy ([Apply a change](#apply-a-change)).
+
 ## Upgrade agentgateway
 
 1. Validate the release in the dev project first, from a private check repository: a streaming
-   Responses call, a two-turn tool call, and pi with `pi-inference-gateway` through
-   `gateway/gpt-6.1-sol`.
+   Responses call, a two-turn tool call, and pi with `pi-inference-gateway` through a
+   `gateway/<model>` Sol model.
 2. Set `VERSION` and `DIGEST` (the release's sha256 index digest) in `gateway.env`, run
    `render.py`, and open a pull request.
 3. After merge: `deploy.sh image`, then [apply](#apply-a-change).
@@ -296,7 +312,7 @@ runtime service account can read it.
 | Audience | `fullsend-inference-gateway` |
 | Auth | Strict `jwtAuth`: GitHub Actions OIDC only (`token.actions.githubusercontent.com` and its JWKS), no API keys |
 | Allow rule | `repository`, `repository_id` and `repository_owner_id` must all match an `allowlist.yaml` entry |
-| Models | `gpt-6.1-sol` (OpenAI Responses API) |
+| Models | Sol tier, `*-sol` (OpenAI Responses API). The version in use is set in `fullsend-ai/.fullsend` `repos.yaml` |
 
 ### Files
 

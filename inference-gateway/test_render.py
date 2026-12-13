@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 import render
+import yaml
 
 SRC = Path(__file__).resolve().parent
 GOOD_ENTRY = '  - { name: fullsend-ai/org, id: "1434056985", owner_id: "271249281" }\n'
@@ -38,6 +39,13 @@ class RenderTest(unittest.TestCase):
         text = render.render()
         self.assertEqual(render.check_config(text), [])
         self.assertIn('"fullsend-ai/fullsend@1176916808@271249281"', text)
+
+    def test_single_sol_tier_model_passes_request_model_through(self):
+        models = yaml.safe_load(render.render())["llm"]["models"]
+        self.assertEqual([m["name"] for m in models], ["*-sol"])
+        self.assertNotIn("model", models[0].get("params", {}))
+        allow = f"{render.CALLER} in {render.allow_list()}"
+        self.assertEqual(models[0]["authorization"]["rules"], [{"allow": allow}])
 
     def test_cel_injection_in_name(self):
         self.append(
