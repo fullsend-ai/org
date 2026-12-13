@@ -261,11 +261,12 @@ project's usage page.
 The gateway forwards any `*-sol` model id to OpenAI unchanged, so another Sol release needs no
 gateway pull request or deploy. In `fullsend-ai/.fullsend` `repos.yaml`:
 
-1. **Try one repository.** In its entry, add the new id under `config.inference.gateway.models` with
-   `api: openai-responses`, and use it in that entry's `gateway/<model>` references. Then
-   [sync it and check it works](#enroll-a-repository) (steps 6 and 7).
-2. **Move the rest.** Make the same change in `defaults.config` and in any entry that sets its own
-   model, remove the old id, and sync those repositories.
+1. **Try one repository.** Add the `config:` block from step 5 of
+   [Enroll a repository](#enroll-a-repository) to its entry, with the new id under `models` and in
+   both subagents. An entry's `models` list replaces the one in `defaults.config`, so every
+   `gateway/` model the repository uses must be in it. Then follow steps 6 and 7 to sync and check.
+2. **Move the rest.** Change the id in `defaults.config`, under `models` and in both subagents.
+   Delete the trial block from step 1, then sync every repository.
 
 The gateway answers `404 model_not_found` for a model that is not `*-sol`, and
 `403 model_authorization_denied` for any API other than Responses. Serving either needs a change to
@@ -276,7 +277,8 @@ The gateway answers `404 model_not_found` for a model that is not `*-sol`, and
 
 1. Validate the release in the dev project first, from a private check repository: a streaming
    Responses call, a two-turn tool call, and pi with `pi-inference-gateway` through a
-   Sol model such as `gateway/gpt-6.1-sol`.
+   Sol model such as `gateway/gpt-6.1-sol`. List that model in pi's `inference-gateway.json`: the
+   gateway's own model list shows only `*-sol`, which pi skips.
 2. Set `VERSION` and `DIGEST` (the release's sha256 index digest) in `gateway.env`, run
    `render.py`, and open a pull request.
 3. After merge: `deploy.sh image`, then [apply](#apply-a-change).
