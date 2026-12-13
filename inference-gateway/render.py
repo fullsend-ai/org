@@ -46,6 +46,8 @@ CALLER = (
     '(default(jwt.repository, "") + "@" + default(jwt.repository_id, "")'
     ' + "@" + default(jwt.repository_owner_id, ""))'
 )
+# The API paths every model must be limited to; must match config.tmpl.yaml.
+PATHS_RULE = 'request.path in ["/v1/responses", "/v1/models"]'
 # Errors any caller (CLI or scripts/lint.py) reports as a message, not a traceback.
 INPUT_ERRORS = (ValueError, KeyError, TypeError, AttributeError, OSError, yaml.YAMLError)
 
@@ -185,6 +187,8 @@ def check_config(text: str) -> list:
             errors.append(
                 f"config.yaml: model {name!r} allow rules must be exactly the allowlist test"
             )
+        elif {"require": PATHS_RULE} not in rules:
+            errors.append(f"config.yaml: model {name!r} must have the rule require: {PATHS_RULE}")
     return errors
 
 

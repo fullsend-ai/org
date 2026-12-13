@@ -42,10 +42,26 @@ class RenderTest(unittest.TestCase):
 
     def test_single_sol_tier_model_passes_request_model_through(self):
         models = yaml.safe_load(render.render())["llm"]["models"]
-        self.assertEqual([m["name"] for m in models], ["*-sol"])
-        self.assertNotIn("model", models[0].get("params", {}))
         allow = f"{render.CALLER} in {render.allow_list()}"
-        self.assertEqual(models[0]["authorization"]["rules"], [{"allow": allow}])
+        sol = {
+            "name": "*-sol",
+            "provider": "openAI",
+            "params": {"apiKey": {"file": "/etc/agw-upstream/key"}},
+            "requestHeaders": {"remove": ["x-api-key"]},
+            "authorization": {"rules": [{"allow": allow}, {"require": render.PATHS_RULE}]},
+        }
+        self.assertEqual(models, [sol])
+
+    def test_model_without_paths_rule(self):
+        tmpl = (SRC / "config.tmpl.yaml").read_text()
+        rule = f"      - require: '{render.PATHS_RULE}'\n"
+        self.assertIn(rule, tmpl)
+        for new in ("", "      - require: 'true'\n"):
+            with self.subTest(rule=new):
+                self.write("config.tmpl.yaml", tmpl.replace(rule, new))
+                errors = render.check_config(render.render())
+                self.assertEqual(len(errors), 1)
+                self.assertIn("must have the rule require", errors[0])
 
     def test_cel_injection_in_name(self):
         self.append(

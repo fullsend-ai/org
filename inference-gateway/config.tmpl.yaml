@@ -29,8 +29,9 @@ llm:
       fillInterval: 60s
       key: '((default(jwt.repository, "") + "@" + default(jwt.repository_id, "") + "@" + default(jwt.repository_owner_id, "")) in __ALLOW__) ? "fleet" : "other"'
   models:
-  # "*-sol" limits callers to the Sol price tier. With no params.model, the request's model id is
-  # sent to OpenAI unchanged: the version is chosen in fullsend-ai/.fullsend repos.yaml.
+  # "*-sol" limits callers to Sol models. With no params.model, the request's model id is sent to
+  # OpenAI unchanged: the version is chosen in fullsend-ai/.fullsend repos.yaml. The require rule
+  # serves only the Responses API and the model list, so keep it with the pattern.
   - name: "*-sol"
     provider: openAI
     params: { apiKey: { file: /etc/agw-upstream/key } }
@@ -38,3 +39,4 @@ llm:
     authorization:
       rules:
       - allow: '(default(jwt.repository, "") + "@" + default(jwt.repository_id, "") + "@" + default(jwt.repository_owner_id, "")) in __ALLOW__'
+      - require: 'request.path in ["/v1/responses", "/v1/models"]'

@@ -87,7 +87,7 @@ fullsend github setup <owner/repo> \
   --inference-gateway-model gpt-6.1-sol=openai-responses
 ```
 
-Then set the agents that should use the gateway to `gateway/<model>` in that repository's
+Then set the agents that should use the gateway to `gateway/gpt-6.1-sol` in that repository's
 `.fullsend/config.yaml` (the `agents:` part of the snippet above), and check the result with
 `fullsend inference gateway status`.
 
@@ -102,7 +102,7 @@ gh workflow run sync-scaffold.yml -R fullsend-ai/.fullsend -f dry_run=false -f r
 **7. Check it works.** Trigger a review (for example `/fs-review` on a pull request), then look for
 the repository in the gateway's access log. This needs `roles/logging.viewer` on
 `it-gcp-konflux-prod-fullsend`. Without it, ask a maintainer, or check that the review job's
-log lists the `gateway/` model for the subagents.
+log lists `gateway/gpt-6.1-sol` for the subagents.
 
 ```console
 $ gcloud logging read 'resource.labels.service_name="fullsend-inference-gateway" AND textPayload:"jwt.sub=repo:fullsend-ai/experiments"' \
@@ -261,19 +261,22 @@ project's usage page.
 The gateway forwards any `*-sol` model id to OpenAI unchanged, so another Sol release needs no
 gateway pull request or deploy. In `fullsend-ai/.fullsend` `repos.yaml`:
 
-1. Change the model id under the `inference.gateway.models` key and in each `gateway/<model>`
-   reference.
-2. Try one repository first: change only its entry,
-   [sync it and check it works](#enroll-a-repository) (steps 6 and 7), then move the rest.
+1. **Try one repository.** In its entry, add the new id under `config.inference.gateway.models` with
+   `api: openai-responses`, and use it in that entry's `gateway/<model>` references. Then
+   [sync it and check it works](#enroll-a-repository) (steps 6 and 7).
+2. **Move the rest.** Make the same change in `defaults.config` and in any entry that sets its own
+   model, remove the old id, and sync those repositories.
 
-The gateway refuses a model outside the Sol tier. Serving one needs a change to `config.tmpl.yaml`
-(then `render.py`), a pull request, and a deploy ([Apply a change](#apply-a-change)).
+The gateway answers `404 model_not_found` for a model that is not `*-sol`, and
+`403 model_authorization_denied` for any API other than Responses. Serving either needs a change to
+`config.tmpl.yaml` and its checks in `render.py` and `test_render.py`, a pull request, and a deploy
+([Apply a change](#apply-a-change)).
 
 ## Upgrade agentgateway
 
 1. Validate the release in the dev project first, from a private check repository: a streaming
    Responses call, a two-turn tool call, and pi with `pi-inference-gateway` through a
-   `gateway/<model>` Sol model.
+   Sol model such as `gateway/gpt-6.1-sol`.
 2. Set `VERSION` and `DIGEST` (the release's sha256 index digest) in `gateway.env`, run
    `render.py`, and open a pull request.
 3. After merge: `deploy.sh image`, then [apply](#apply-a-change).
@@ -312,7 +315,7 @@ runtime service account can read it.
 | Audience | `fullsend-inference-gateway` |
 | Auth | Strict `jwtAuth`: GitHub Actions OIDC only (`token.actions.githubusercontent.com` and its JWKS), no API keys |
 | Allow rule | `repository`, `repository_id` and `repository_owner_id` must all match an `allowlist.yaml` entry |
-| Models | Sol tier, `*-sol` (OpenAI Responses API). The version in use is set in `fullsend-ai/.fullsend` `repos.yaml` |
+| Models | `*-sol`, on the OpenAI Responses API only. The version in use is set in `fullsend-ai/.fullsend` `repos.yaml` |
 
 ### Files
 
