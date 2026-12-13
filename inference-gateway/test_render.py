@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest import mock
 
 import render
+import yaml
 
 SRC = Path(__file__).resolve().parent
 GOOD_ENTRY = '  - { name: fullsend-ai/org, id: "1434056985", owner_id: "271249281" }\n'
@@ -38,6 +39,29 @@ class RenderTest(unittest.TestCase):
         text = render.render()
         self.assertEqual(render.check_config(text), [])
         self.assertIn('"fullsend-ai/fullsend@1176916808@271249281"', text)
+
+    def test_single_sol_tier_model_passes_request_model_through(self):
+        models = yaml.safe_load(render.render())["llm"]["models"]
+        allow = f"{render.CALLER} in {render.allow_list()}"
+        sol = {
+            "name": "*-sol",
+            "provider": "openAI",
+            "params": {"apiKey": {"file": "/etc/agw-upstream/key"}},
+            "requestHeaders": {"remove": ["x-api-key"]},
+            "authorization": {"rules": [{"allow": allow}, {"require": render.PATHS_RULE}]},
+        }
+        self.assertEqual(models, [sol])
+
+    def test_model_without_paths_rule(self):
+        tmpl = (SRC / "config.tmpl.yaml").read_text()
+        rule = f"      - require: '{render.PATHS_RULE}'\n"
+        self.assertIn(rule, tmpl)
+        for new in ("", "      - require: 'true'\n"):
+            with self.subTest(rule=new):
+                self.write("config.tmpl.yaml", tmpl.replace(rule, new))
+                errors = render.check_config(render.render())
+                self.assertEqual(len(errors), 1)
+                self.assertIn("must have the rule require", errors[0])
 
     def test_cel_injection_in_name(self):
         self.append(
