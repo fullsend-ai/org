@@ -12,6 +12,11 @@ body:
         [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#write)
         for the full role definition and criteria.
 
+        For each contribution you link, say briefly what you did and what
+        it shows. See
+        [Making your case](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#making-your-case)
+        for an example.
+
         Maintainers: approve or object by commenting on this issue, with
         your reasons. The request needs two maintainer approvals and at
         least 48 hours open. If an objection stands, it needs approvals
@@ -37,8 +42,10 @@ body:
         Path: Breadth
 
         Jira polling:
-        - https://github.com/fullsend-ai/fullsend/pull/NNN
-        - https://github.com/fullsend-ai/fullsend/pull/NNN
+        - https://github.com/fullsend-ai/fullsend/pull/NNN: I added backoff
+          when the Jira API rate-limits polling.
+        - https://github.com/fullsend-ai/fullsend/pull/NNN: I fixed
+          duplicate events after a poll timed out, with a regression test.
     validations:
       required: true
 
@@ -51,7 +58,9 @@ body:
         drive. They may also appear in the list above. Say what you
         checked in each one.
       placeholder: |
-        - https://github.com/fullsend-ai/fullsend/pull/NNN
+        - https://github.com/fullsend-ai/fullsend/pull/NNN: I ran the
+          changed command against a test repository and found that it
+          ignored --dry-run.
     validations:
       required: true
 

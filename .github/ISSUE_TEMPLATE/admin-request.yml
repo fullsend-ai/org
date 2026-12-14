@@ -13,6 +13,11 @@ body:
         for the full role definition and criteria. You must hold the
         Write role or the Maintainer role.
 
+        For each contribution you link, say briefly what you did and what
+        it shows. See
+        [Making your case](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#making-your-case)
+        for an example.
+
         Maintainers: approve or object by commenting on this issue, with
         your reasons. The request needs three maintainer approvals, no
         standing objection, and at least 48 hours open. Then comment
@@ -43,7 +48,8 @@ body:
         onboarding a repository, and writing or following operational
         runbooks. Say what each one involved.
       placeholder: |
-        - https://github.com/fullsend-ai/org/pull/NNN
+        - https://github.com/fullsend-ai/org/pull/NNN: I added a ruleset
+          override for a new repository and checked the dry-run output.
     validations:
       required: true
 
