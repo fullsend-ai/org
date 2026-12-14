@@ -392,6 +392,7 @@ orgs:
           - rh-hemartin
           - astefanutti
           - fege
+          - eshulman2
         repos:
           agents: write
           experiments: write
@@ -516,6 +517,7 @@ orgs:
           - rh-hemartin
           - astefanutti
           - fege
+          - eshulman2
         repos:
           .fullsend: write
           agent-eval-harness: write
