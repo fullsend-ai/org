@@ -393,6 +393,7 @@ orgs:
           - astefanutti
           - fege
           - eshulman2
+          - ianw
         repos:
           agents: write
           experiments: write
@@ -518,6 +519,7 @@ orgs:
           - astefanutti
           - fege
           - eshulman2
+          - ianw
         repos:
           .fullsend: write
           agent-eval-harness: write
