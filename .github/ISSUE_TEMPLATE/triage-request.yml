@@ -12,6 +12,11 @@ body:
         [LADDER.md](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#triage)
         for the full role definition and criteria.
 
+        For each contribution you link, say briefly what you did and what
+        it shows. See
+        [Making your case](https://github.com/fullsend-ai/fullsend/blob/main/LADDER.md#making-your-case)
+        for an example.
+
         Maintainers: approve by commenting on this issue, with your
         reasons. The request needs one maintainer approval. Then comment
         `/fs-code`. See
@@ -26,10 +31,13 @@ body:
       description: >
         Link to at least 2 merged PRs or substantive reviews
         demonstrating familiarity with the project's conventions and
-        review etiquette.
+        review etiquette. For each one, say in your own words what you
+        did.
       placeholder: |
-        - https://github.com/fullsend-ai/fullsend/pull/NNN
-        - https://github.com/fullsend-ai/fullsend/pull/NNN
+        - Review of https://github.com/fullsend-ai/fullsend/pull/NNN: I ran
+          the changed command and found that it ignored --dry-run.
+        - https://github.com/fullsend-ai/fullsend/pull/NNN: I fixed the
+          error message for a missing config file and added a test.
     validations:
       required: true
 
