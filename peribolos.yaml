@@ -40,6 +40,7 @@ orgs:
       - dhshah13
       - dora-the-ai-coder
       - durandom
+      - eshulman2
       - fege
       - gklein
       - guyoron1
@@ -362,6 +363,7 @@ orgs:
           - MichaelYochpaz
           - nellyc
           - gwenneg
+          - eshulman2
         repos:
           agents: triage
           experiments: triage
