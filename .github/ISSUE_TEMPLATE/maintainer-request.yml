@@ -27,8 +27,8 @@ body:
     attributes:
       label: Write role held since
       description: >
-        The date you were granted the Write role. You need at least 2
-        months.
+        The date you were granted the Write role. You need at least 1
+        month.
       placeholder: "2026-09-15"
     validations:
       required: true
