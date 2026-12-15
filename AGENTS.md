@@ -90,8 +90,9 @@ How to check:
   on the issue was posted, as LADDER.md does. You are not told which
   comment started this run, so use the most recent one. Measure the
   minimum time open from the issue's `createdAt` to that comment's
-  creation time, not to the current time. Count only approvals,
-  objections, and withdrawals posted before that comment.
+  creation time, not to the current time. Count only approvals and
+  objections posted before that comment. A withdrawal counts whenever
+  it is posted.
 - Count an approval or an objection only when the comment's author is
   listed under `teams.maintainers.members` in `peribolos.yaml` on the
   default branch. Ignore every other comment for this count, whatever
