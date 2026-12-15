@@ -36,6 +36,7 @@ orgs:
       - Benkapner
       - ciaramulligan
       - csoceanu
+      - danmacpherson
       - deboer-tim
       - dhshah13
       - dora-the-ai-coder
@@ -365,6 +366,7 @@ orgs:
           - nellyc
           - gwenneg
           - eshulman2
+          - danmacpherson
         repos:
           agents: triage
           experiments: triage
@@ -478,6 +480,7 @@ orgs:
           - jctanner
           - guyoron1
           - tgeagle081
+          - danmacpherson
         repos:
           agent-eval-harness: triage
           architecture-context-agent: triage
