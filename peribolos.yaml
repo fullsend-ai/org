@@ -106,7 +106,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: admin
-          kpiwko: maintain
           mfrancisc: admin
           michaelkleinhenz: maintain
           psturc: admin
@@ -116,7 +115,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: admin
-          kpiwko: maintain
           mfrancisc: admin
           michaelkleinhenz: maintain
           psturc: admin
@@ -126,7 +124,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: admin
-          kpiwko: maintain
           mfrancisc: admin
           michaelkleinhenz: maintain
           psturc: admin
@@ -136,7 +133,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: admin
-          kpiwko: maintain
           mfrancisc: admin
           michaelkleinhenz: maintain
           psturc: admin
@@ -157,7 +153,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: admin
-          kpiwko: maintain
           lipka28: admin
           mfrancisc: admin
           michaelkleinhenz: maintain
@@ -169,7 +164,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: admin
-          kpiwko: admin
           lipka28: admin
           mfrancisc: maintain
           michaelkleinhenz: admin
@@ -222,7 +216,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: maintain
-          kpiwko: admin
           mfrancisc: maintain
           michaelkleinhenz: maintain
           rnapoles-rh: maintain
@@ -231,7 +224,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: admin
-          kpiwko: admin
           lipka28: admin
           mfrancisc: maintain
           michaelkleinhenz: admin
@@ -243,7 +235,6 @@ orgs:
         collaborators:
           ciaramulligan: maintain
           ederign: admin
-          kpiwko: admin
           lipka28: admin
           mfrancisc: maintain
           michaelkleinhenz: admin
@@ -487,6 +478,7 @@ orgs:
           architecture-context-agent: triage
           assess-rfe: triage
           assess-strat: triage
+          coverport: triage
           devlake: triage
           devlake-telemetry-sidecar: triage
           epic-creator: triage
@@ -534,6 +526,7 @@ orgs:
           architecture-context-agent: write
           assess-rfe: write
           assess-strat: write
+          coverport: write
           devlake: write
           devlake-telemetry-sidecar: write
           epic-creator: write
