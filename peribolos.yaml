@@ -395,6 +395,7 @@ orgs:
           - eshulman2
           - ianw
           - tgeagle081
+          - MichaelYochpaz
         repos:
           agents: write
           experiments: write
@@ -522,6 +523,7 @@ orgs:
           - eshulman2
           - ianw
           - tgeagle081
+          - MichaelYochpaz
         repos:
           .fullsend: write
           agent-eval-harness: write
