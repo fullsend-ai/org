@@ -58,3 +58,5 @@ rulesets:
         integration_id: 15368 # GitHub Actions
       - context: behaviour-github-emulator
         integration_id: 15368 # GitHub Actions
+      - context: functional-tests-complete
+        integration_id: 15368 # GitHub Actions
