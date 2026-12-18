@@ -361,6 +361,7 @@ orgs:
           - eshulman2
           - danmacpherson
           - stoniko
+          - lipka28
         repos:
           agents: triage
           experiments: triage
@@ -476,6 +477,7 @@ orgs:
           - tgeagle081
           - danmacpherson
           - stoniko
+          - lipka28
         repos:
           agent-eval-harness: triage
           architecture-context-agent: triage
