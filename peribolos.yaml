@@ -70,6 +70,7 @@ orgs:
       - rsoaresd
       - sahil143
       - shairevivo
+      - stoniko
       - tgeagle081
       - tpouyer
 
@@ -359,6 +360,7 @@ orgs:
           - gwenneg
           - eshulman2
           - danmacpherson
+          - stoniko
         repos:
           agents: triage
           experiments: triage
@@ -473,6 +475,7 @@ orgs:
           - guyoron1
           - tgeagle081
           - danmacpherson
+          - stoniko
         repos:
           agent-eval-harness: triage
           architecture-context-agent: triage
