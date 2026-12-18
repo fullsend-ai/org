@@ -414,6 +414,7 @@ orgs:
           - jctanner
           - Benkapner
           - csoceanu
+          - gklein
         repos:
           .fullsend: maintain
           adoption-analytics: maintain
