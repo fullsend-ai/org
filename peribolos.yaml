@@ -47,6 +47,7 @@ orgs:
       - guyoron1
       - gwenneg
       - heyjerrybecker
+      - HofniGartner
       - ianw
       - jctanner
       - jflowers
@@ -362,6 +363,7 @@ orgs:
           - danmacpherson
           - stoniko
           - lipka28
+          - HofniGartner
         repos:
           agents: triage
           experiments: triage
@@ -480,6 +482,7 @@ orgs:
           - danmacpherson
           - stoniko
           - lipka28
+          - HofniGartner
         repos:
           agent-eval-harness: triage
           architecture-context-agent: triage
