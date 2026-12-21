@@ -393,6 +393,7 @@ orgs:
           - ianw
           - tgeagle081
           - MichaelYochpaz
+          - amastbau
         repos:
           agents: write
           experiments: write
@@ -526,6 +527,7 @@ orgs:
           - ianw
           - tgeagle081
           - MichaelYochpaz
+          - amastbau
         repos:
           .fullsend: write
           agent-eval-harness: write
