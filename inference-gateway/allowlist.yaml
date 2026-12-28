@@ -35,3 +35,4 @@ repos:
   - { name: fullsend-ai/pi-vulnerability-management-workbench, id: "1482299719", owner_id: "271249281" }
   - { name: fullsend-ai/mlflow-assessments, id: "1363131718", owner_id: "271249281" }
   - { name: fullsend-ai/scribe, id: "1347584259", owner_id: "271249281" }
+  - { name: konflux-ci/konflux-ci, id: "769559541", owner_id: "155583288" }
