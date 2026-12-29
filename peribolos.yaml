@@ -396,6 +396,7 @@ orgs:
           - tgeagle081
           - MichaelYochpaz
           - amastbau
+          - mfrancisc
         repos:
           agents: write
           experiments: write
@@ -531,6 +532,7 @@ orgs:
           - tgeagle081
           - MichaelYochpaz
           - amastbau
+          - mfrancisc
         repos:
           .fullsend: write
           agent-eval-harness: write
