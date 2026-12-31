@@ -397,6 +397,7 @@ orgs:
           - MichaelYochpaz
           - amastbau
           - mfrancisc
+          - nellyc
         repos:
           agents: write
           experiments: write
@@ -533,6 +534,7 @@ orgs:
           - MichaelYochpaz
           - amastbau
           - mfrancisc
+          - nellyc
         repos:
           .fullsend: write
           agent-eval-harness: write
